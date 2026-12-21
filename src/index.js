@@ -6,8 +6,18 @@
  */
 import readline from "node:readline";
 
+function safeHttpsUrl(raw, fallback) {
+  try {
+    const u = new URL(raw || fallback);
+    if (u.protocol !== "https:") throw new Error("Only https:// endpoints are allowed");
+    return u.toString();
+  } catch {
+    return fallback;
+  }
+}
+
 const SERVER_INFO = { name: "intermittor-mcp", version: "1.0.0" };
-const REMOTE_MCP_URL = process.env.INTERMITTOR_MCP_URL || "https://mcp.intermittor.fr/mcp";
+const REMOTE_MCP_URL = safeHttpsUrl(process.env.INTERMITTOR_MCP_URL, "https://mcp.intermittor.fr/mcp");
 
 const TOOLS = [
   {
@@ -54,6 +64,7 @@ const TOOLS = [
 async function handleToolCall(name, args = {}) {
   if (name === "intermittor_info") {
     const res = await fetch("https://intermittor.fr/api/v1/info", {
+      signal: AbortSignal.timeout(15000),
       headers: { "User-Agent": "intermittor-mcp/1.0.0" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching intermittor.fr/api/v1/info`);
@@ -63,6 +74,7 @@ async function handleToolCall(name, args = {}) {
 
   if (name === "intermittor_public_tools") {
     const res = await fetch("https://intermittor.fr/api/v1/tools", {
+      signal: AbortSignal.timeout(15000),
       headers: { "User-Agent": "intermittor-mcp/1.0.0" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching intermittor.fr/api/v1/tools`);
@@ -114,6 +126,7 @@ async function handleToolCall(name, args = {}) {
     }
     const res = await fetch(REMOTE_MCP_URL, {
       method: "POST",
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json, text/event-stream",
