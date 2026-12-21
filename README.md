@@ -4,17 +4,18 @@ Official Model Context Protocol (MCP) remote server documentation and configurat
 
 ## Remote MCP Endpoint
 
-- **Remote MCP & API v1 URL**: `https://mcp.intermittor.fr/v1`
+- **Canonical Streamable HTTP MCP URL**: `https://mcp.intermittor.fr/mcp`
+- **REST API v1 Base URL**: `https://mcp.intermittor.fr/v1`
 - **OAuth Protected Resource Metadata (RFC 9728)**: `https://intermittor.fr/.well-known/oauth-protected-resource`
 - **MCP & API Documentation**: `https://intermittor.fr/mcp/` · `https://intermittor.fr/docs/`
 - **OpenAPI 3.1 Spec**: `https://intermittor.fr/openapi.json`
 
 ## Authentication
 
-Users generate a self-serve personal bearer token (`csc_...`) directly inside Intermittor's **API Access** screen (`read`, `write`, `delete` scopes).
+Supports OAuth 2.1 (`read`, `write`, `delete` scopes) as well as personal bearer tokens (`csc_...`) generated inside Intermittor's **API Access** screen.
 
 ```bash
-claude mcp add --transport http intermittor https://mcp.intermittor.fr/v1 \
+claude mcp add --transport http intermittor https://mcp.intermittor.fr/mcp \
   --header "Authorization: Bearer $INTERMITTOR_API_KEY"
 ```
 
