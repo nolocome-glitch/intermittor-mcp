@@ -35,7 +35,7 @@ claude mcp add --transport http intermittor https://mcp.intermittor.fr/mcp \
 
 ## Run Locally (Stdio / Docker)
 
-This repository includes a zero-dependency Node.js (>= 20) stdio MCP server () and  that exposes public discovery/utility tools alongside an authenticated remote Streamable HTTP bridge:
+This repository includes a zero-dependency Node.js (>= 20) stdio MCP server (`src/index.js`) and `Dockerfile` that exposes public discovery/utility tools alongside an authenticated remote Streamable HTTP bridge:
 
 ```bash
 # Run directly with Node.js (zero npm install required)
