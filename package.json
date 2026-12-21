@@ -1,0 +1,21 @@
+{
+  "name": "@nolocome-glitch/intermittor-mcp",
+  "version": "1.0.0",
+  "description": "Open-source stdio MCP server and remote Streamable HTTP bridge for Intermittor (French intermittent du spectacle 507h tracker & ARE simulator).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "intermittor-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nolocome-glitch/intermittor-mcp.git"
+  },
+  "homepage": "https://intermittor.fr/mcp/"
+}

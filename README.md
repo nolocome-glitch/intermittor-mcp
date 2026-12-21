@@ -32,3 +32,16 @@ claude mcp add --transport http intermittor https://mcp.intermittor.fr/mcp \
 - Free ARE 2026–2027 Simulator: https://intermittor.fr/simulateur-intermittent/
 - 27 Collective Bargaining Wage Grids: https://intermittor.fr/conventions/
 - Community: https://www.reddit.com/r/intermittor/
+
+## Run Locally (Stdio / Docker)
+
+This repository includes a zero-dependency Node.js (>= 20) stdio MCP server () and  that exposes public discovery/utility tools alongside an authenticated remote Streamable HTTP bridge:
+
+```bash
+# Run directly with Node.js (zero npm install required)
+node src/index.js
+
+# Or build & run with Docker
+docker build -t intermittor-mcp .
+docker run -i --rm intermittor-mcp
+```
