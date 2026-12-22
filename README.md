@@ -1,5 +1,7 @@
 # Intermittor MCP Server (Intermittents du Spectacle — Annexes 8 & 10)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nolocome-glitch-intermittor-mcp-ebed4fc0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nolocome-glitch-intermittor-mcp-ebed4fc0)
+
 Official Model Context Protocol (MCP) remote server documentation and configuration for **[Intermittor](https://intermittor.fr/)** — French *intermittent du spectacle* 507-hour tracker, AEM PDF importer, CDDU timesheet builder, and France Travail ARE simulator.
 
 ## Remote MCP Endpoint
